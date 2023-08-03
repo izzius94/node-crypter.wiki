@@ -1,0 +1,5 @@
+* [Home](https://github.com/izzius94/node-crypter/wiki)
+* [Usage](https://github.com/izzius94/node-crypter/wiki/Usage)
+* [Encryption algorithms](https://github.com/izzius94/node-crypter/wiki/Encryption-algorithms)
+  * [Encryption](https://github.com/izzius94/node-crypter/wiki/Encryption-algorithms#encryption)
+  * [Decryption](https://github.com/izzius94/node-crypter/wiki/Encryption-algorithms#decryption)
