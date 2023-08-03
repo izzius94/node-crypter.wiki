@@ -26,12 +26,12 @@ The value of the iv field is the base64 representation of the **initialization v
 If you choose an algorithm supporting AEAD the tag field will be populated and the mac field will be an empty field, otherwise the mac field will be populated and the tag field will be an empty string.
 
 ### MAC generation
-The MAC is created hashing the concatenation of the IV with the encrypted data using the algorithm `sha256`.
+The MAC is created hashing the concatenation of the iv encoded in base64 with the encrypted data using the algorithm `sha256`.
 
 ## Decryption
 
 During the decryption the following errors may rise:
 - `Invalid payload.`, if the payload doesn't contain all the needed fields,
-- `Invalid MAC.`, if the MAC in the payload is not equivalent to the recalculated MAC (only for `aes-128-cbc`, `aes-256-cbc` algorithms)
-- `Could not decrypt the data.`, if the chosen algorithm is `aes-128-gcm` or `aes-256-gcm` and the tag is empty or is its base64 value is not 16 character length
-- `Unable to use tag because the cipher algorithm does not support AEAD.`, if the tag field is populated while decrypting with `aes-128-cbc` and `aes-256-cbc`
+- `Invalid MAC.`, if the MAC in the payload is not equivalent to the recalculated MAC (only for `CBC` mode algorithms)
+- `Could not decrypt the data.`, if the chosen algorithm is `GCM` mode and the tag is empty or is its base64 value is not 16 character length
+- `Unable to use tag because the cipher algorithm does not support AEAD.`, if the tag field is populated while decrypting with `CBC` algorithms
